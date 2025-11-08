@@ -1,0 +1,128 @@
+<!--
+    index.html — HD2 Companion
+    Author: Cody Adcock
+    Date: November 2025
+
+    Purpose:
+    - Simple single-page site used for Project 4 (CSS refactor + theme toggle + responsiveness)
+    - Demonstrates Grid/Flexbox layout, a toggleable theme stylesheet, and accessible structure
+
+    Index Highlights:
+    - The page is split into named sections with IDs: `home`, `gear`, and `contact`.
+    - The main layout uses the `.app-grid` container (see `css/main.css`).
+    - A theme stylesheet (`css/theme-override.css`) is inserted/removed by `js/script.js` when the
+        Theme Toggle button is activated. Search `theme-toggle` in the JS file to find the logic.
+    - The `nav` buttons and the aside links use `data-target` attributes that map to section IDs.
+        This keeps HTML semantic while allowing progressive enhancement: the anchors still work if
+        JavaScript is disabled.
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+    <!--Header-->
+<head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>HD2 Companion</title>
+        <link rel="stylesheet" href="css/main.css">
+        <script src="js/script.js" defer></script>
+</head>
+    <!--Body-->
+<body>
+    <main class="app-grid">
+        <header class="site-header">
+        <div class="brand">
+            <img src="img/logo.png" alt="HD2 logo" class="logo" />
+            <h1>HD2 Companion</h1>
+        </div>
+        <!--Navigation buttons at the top of the Body-->
+        <nav class="top-nav" aria-label="Main menu">
+            <button data-target="home" class="nav-btn">Home</button>
+            <button data-target="gear" class="nav-btn">Gear</button>
+            <button data-target="contact" class="nav-btn">Contact</button>
+        </nav>
+        <!-- Theme toggle: inserts/removes theme stylesheet at end of head -->
+        <div class="header-actions">
+            <button id="theme-toggle" class="nav-btn" aria-pressed="false" title="Toggle site theme">Toggle Theme</button>
+        </div>
+        </header>
+        <!--Navigation Menu on the side in Web and Bottom for mobile -->
+        <aside class="site-aside">
+            <h2>Menu</h2>
+            <ul>
+                <li><a href="#" data-target="home">Home</a></li>
+                <li><a href="#" data-target="gear">Gear</a></li>
+                <li><a href="#" data-target="contact">Contact</a></li>
+            </ul>
+            <!--About Drop Down in side nav-->
+            <details>
+                <summary>About</summary>
+                <p>This site is a student project aimed as a reference guide for the popular democracy simulator "Helldivers 2" or HD2 for short.</p>
+                <p>Created by Cody Adcock.</p>
+            </details>
+        </aside>
+        <!--Home Page Showign the most recent Major Order and Operations-->
+        <section id="home" class="tab-pane">
+            <article>
+                <h2>Major Order</h2>
+                <p>Secure explosive materiel from the Automatons, in order to prepare for the pyrotechny display planned for this Liberty Day.</p>
+                <h2>Message from Super Earth</h2>
+                <h3>SUCCESS</h3>
+                <p>The Helldivers have liberated MENKENT from the Automatons. The encryption key identified by intel has been secured and transmitted, and used to de-encrypt files from Database One concerning Vessel 00.<br><br>This information comes from Automaton files, and Helldivers are advised that enemy information cannot be trusted. It is further advised that this enemy intel may be disturbingly un-Democratic.<br><br>Vessel 00 is indicated to be a spaceship that departed from the planet Cyberstan in 2180, approximately 4 years prior to the initial Automaton attack. The cargo and destination of that voyage is unknown, but it is referred to as the final one the ship made. Vessel 00 is referred to in exultation - evidence of Automaton programming to express reverence towards it. It is additionally referred to as their seed or origin.<br><br>This intel raises many troubling questions. The origin of the Automatons has been a top intel priority since their initial barbaric assault. This information is the first to definitively connect the Automatons to Cyberstan, a rehabilitation planet invaded by them in the early days of the war.<br><br>Cyberstan is deep behind enemy lines, and highly defended. Its liberation remains the top strategic objective on the Automaton front. Current operational demands prevent its liberation in the short term. But in time, it will be liberated, and the secrets of the Automatons will be revealed.<br><br></p>
+                              
+                <h3>Operations to Assist in the Major Order</h3>
+                <div id="ordersContainer" class="orders-container" tabindex="0">
+                    <!-- Orders will be dynamically inserted here -->
+                </div>
+                                
+                <figure>
+                    <!--Art for the home page and source. I also included a smaller version in project 3 for mobile
+                    and did not get extra credit. Please observe it below.-->
+                <picture>
+                    <source media="(max-width:768px)" srcset="img/kevin-decatoire-helldivers-2-small.jpg" />
+                    <img src="img/kevin-decatoire-helldivers-2.jpg" alt="Helldivers action" />
+                </picture>
+                <figcaption>Artwork by Kevin Decatoire featured on ArtStation.com</figcaption>
+                </figure>
+            </article>
+        </section>
+        <!--Gear Section showing available gear in game-->
+        <section id="gear" class="tab-pane" style="display:none;">
+            <article>
+                <h2>Gear</h2>
+                <p>Check out the gear available in game!</p>
+                <div id="gearList" class="gear-list">
+                    <!-- Gear items will be dynamically inserted here -->
+                </div>
+            </article>
+            <!--Nav Bar for filtering between weapons, armor, strategem, and upgrades-->
+            <nav class="bottom-nav" aria-label="Bottom menu">
+                <button class="bottom-btn weapons">Weapons</button>
+                <button class="bottom-btn armor">Armor</button>
+                <button class="bottom-btn strategem">Strategem</button>
+                <button class="bottom-btn upgrades">Upgrades</button>
+            </nav>
+        </section>
+        <!--Contact Page. Includes a youtube video.-->
+        <section id="contact" class="tab-pane" style="display:none;">
+            <article>
+                <h2>Contact</h2>
+                <p>Commander Cody is in the field and cannot be contacted at this time.<br>In the meantime, please watch his favorite Helldivers 2 video below!</p>
+
+                <div class="video-embed">
+                    <iframe src="https://www.youtube.com/embed/ZORE-wxQL18" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                </div>
+
+                 <figure>
+                    <img src="img/HD2-Meme.png" alt="HD2 Meme" />
+                    <figcaption><br>Helldiver 1: "Please scroll back up to the video, citizen!"<br>Helldiver 2: "Failure to watch the video is considered un-Democratic."</figcaption>
+                </figure>
+            </article>
+        </section>
+        <!--Funny little copyright footer-->
+        <footer>
+            <p>&copy; 2025 HD2 Companion</p>
+        </footer>
+    </main>
+</body>
+</html>

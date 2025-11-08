@@ -1,0 +1,105 @@
+/*
+  Project 4: Theme Override Implementation
+  File: css/theme-override.css
+  Author: Cody Adcock
+  Date: November 2025
+
+  THEME DESCRIPTION:
+  This theme, "Helldivers Contrast", creates a shift from the dark default
+  theme to a light theme with strong yellow accents, inspired by the Helldivers 2
+  game. The theme demonstrates a dramatic visual change. Theme can be toggled 
+  on/off using the theme toggle button.
+
+
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+
+/* Palette */
+:root {
+  --hd-bg: #ffffff;
+  --hd-text: #0b0b0b;
+  --hd-accent: #f5d000; /* yellow */
+  --hd-accent-2: #ffd94d;
+  --hd-panel: #0b0b0b; /* dark panels with inverted text when used */
+}
+
+body {
+  background: var(--hd-bg);
+  color: var(--hd-text);
+  font-family: 'Orbitron', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+/* Header becomes black with yellow accents */
+.site-header {
+  background: var(--hd-panel);
+  color: var(--hd-accent-2);
+}
+
+.brand h1 { color: var(--hd-accent-2); font-weight:700; }
+
+.top-nav .nav-btn {
+  background: var(--hd-accent);
+  color: var(--hd-text);
+  border-radius: 8px;
+  padding:8px 12px;
+  font-weight:700;
+}
+
+.nav-btn[aria-pressed="true"] {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2) inset;
+}
+
+/* Aside moves to the right on wide screens */
+@media (min-width: 769px) {
+  .app-grid {
+    grid-template-areas:
+      "header header"
+      "main aside"
+      "footer footer";
+    grid-template-columns: 1fr 260px;
+  }
+}
+
+.site-aside {
+  background: linear-gradient(180deg, #000000, #111111);
+  color: var(--hd-accent-2);
+}
+
+.tab-pane {
+  background: transparent; /* let page background remain white */
+  color: var(--hd-text);
+}
+
+/* Cards invert palette for emphasis */
+.order-card, .gear-card {
+  background: #f8f7f2; /* off-white card */
+  color: var(--hd-text);
+  border: 1px solid rgba(11,11,11,0.06);
+}
+
+figure img { border: 6px solid var(--hd-accent); border-radius:8px; }
+
+.bottom-nav {
+  bottom: 24px;
+  background: rgba(0,0,0,0.85);
+}
+
+.bottom-btn {
+  background: var(--hd-accent);
+  color: var(--hd-text);
+  border-radius: 10px;
+  border: 2px solid rgba(0,0,0,0.12);
+}
+
+/* Strong headings */
+h1, h2, h3 { color: #0b0b0b; letter-spacing: 0.5px; }
+
+/* Hover anims */
+.order-card:hover, .gear-card:hover { 
+  transform: translateY(-6px); 
+  box-shadow: 0 12px 30px rgba(0,0,0,0.12); 
+}
+
+/* Make links and small accents yellow in theme */
+a { color: var(--hd-accent); }
